@@ -1,0 +1,353 @@
+// Design Tokens
+:root {
+  --black: #17191b;
+  --white: #ffffff;
+  --light: #a9d9d0;
+  --dark: #002b2b;
+  --green: #027373;
+  --brightGreen: #038c7f;
+  --red: red;
+}
+
+// Mixins for Responsive Design
+@mixin respond-to($breakpoint) {
+  @if $breakpoint ==tablet {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+
+  @if $breakpoint ==mobile {
+    @media (max-width: 480px) {
+      @content;
+    }
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Base Styles - Maintaining Desktop Design
+.random-generator {
+  background-color: var(--dark);
+  padding: 2rem;
+  @include flex-center;
+
+  .generator-container {
+    width: 100%;
+    margin-top: 8rem;
+  }
+
+  // Header Section - Desktop First
+  .generator-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1,
+    h2 {
+      font-weight: bold;
+      margin: 0.25rem 0;
+      line-height: 1.2;
+      color: var(--white);
+      font-size: 2.5rem;
+
+      span {
+        color: var(--brightGreen);
+      }
+    }
+  }
+
+  // Password Section with Mobile Optimizations
+  .password-section {
+    @include flex-center;
+    flex-direction: column;
+    width: 100%;
+
+    .password-container {
+      background-color: #89a6a4;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 60px; // Fixed height to match
+      width: 60%; // Consistent width
+      padding: 0 1rem; // Consistent padding
+
+      @media (max-width: 768px) {
+        width: 90%;
+        flex-direction: column;
+        height: auto;
+        min-height: 60px;
+        padding: 1rem;
+        border-radius: 12px;
+      }
+
+      @media (max-width: 480px) {
+        width: 95%;
+      }
+
+      .password-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        font-family: monospace;
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--dark);
+        outline: none;
+        width: 100%;
+        text-align: center;
+
+        @media (max-width: 768px) {
+          font-size: 20px;
+          padding: 1rem;
+          margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 16px;
+          padding: 0.75rem;
+        }
+      }
+
+      .password-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include respond-to(tablet) {
+          width: 100%;
+          justify-content: space-between;
+          padding: 0.5rem;
+        }
+
+        @include respond-to(mobile) {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .generate__btn,
+        .copy__btn {
+          height: 50px;
+          width: 50px;
+
+          @include respond-to(tablet) {
+            height: 50px;
+            width: 50px;
+          }
+
+          @include respond-to(mobile) {
+            height: 45px;
+            width: 45px;
+          }
+        }
+
+        .strength-badge {
+          @include flex-center;
+          color: var(--brightGreen);
+          background-color: #b8cbca;
+          font-size: 10px;
+          font-weight: 700;
+          padding: 8px 15px;
+          border-radius: 5px;
+          border: 1px solid var(--green);
+          box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+          transition: transform 0.2s ease;
+          margin: 0 10px;
+
+          @include respond-to(tablet) {
+            font-size: 12px;
+            padding: 6px 12px;
+            margin: 0 8px;
+          }
+
+          @include respond-to(mobile) {
+            width: 100%;
+            margin: 0.5rem 0;
+            padding: 8px;
+            font-size: 14px;
+          }
+
+          &:active {
+            transform: scale(1.1);
+          }
+        }
+      }
+    }
+  }
+
+  // Length Control Section
+  .length-control {
+    @include flex-center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+
+    @include respond-to(mobile) {
+      gap: 0.5rem;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #002b2b;
+      background: #a9d9d0;
+      border-radius: 8px;
+      padding: 0.3rem 0.6rem;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+
+      @include respond-to(mobile) {
+        font-size: 12px;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+
+    .length-slider {
+      width: 250px;
+      height: 10px;
+      background: #d1fae5;
+      border-radius: 9999px;
+      appearance: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin: 1rem 0;
+
+      @include respond-to(tablet) {
+        width: 50%;
+      }
+
+      @include respond-to(mobile) {
+        width: 80%;
+      }
+
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: var(--dark);
+        border: 2px solid var(--light);
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+
+        @include respond-to(mobile) {
+          width: 1.25rem;
+          height: 1.25rem;
+        }
+      }
+    }
+  }
+
+  // Options Grid
+  // .options-grid {
+  //   display: grid;
+  //   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  //   gap: 1rem;
+  //   place-items: center;
+
+  //   @include respond-to(tablet) {
+  //     grid-template-columns: repeat(2, 1fr);
+  //     gap: 0.75rem;
+  //     padding: 1rem;
+  //   }
+
+  //   @include respond-to(mobile) {
+  //     grid-template-columns: 1fr;
+  //     gap: 0.5rem;
+  //   }
+
+  //   .option-label {
+  //     display: flex;
+  //     align-items: center;
+  //     gap: 0.5rem;
+  //     color: var(--white);
+  //     cursor: pointer;
+
+  //     @include respond-to(tablet) {
+  //       background: rgba(var(--dark), 0.5);
+  //       padding: 0.75rem;
+  //       border-radius: 8px;
+  //       width: 100%;
+  //       justify-content: flex-start;
+  //     }
+
+  //     input[type="checkbox"] {
+  //       width: 18px;
+  //       height: 18px;
+  //       border: 2px solid var(--light);
+  //       border-radius: 4px;
+  //       appearance: none;
+  //       cursor: pointer;
+  //       transition: all 0.3s ease;
+
+  //       &:checked {
+  //         background-color: var(--light);
+  //         border-color: #027c7c;
+  //       }
+
+  //       @include respond-to(mobile) {
+  //         width: 20px;
+  //         height: 20px;
+  //       }
+  //     }
+  //   }
+  // }
+  .options-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      padding: 1rem;
+    }
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem; // Keeps the inner gap between the checkbox and its label
+      color: var(--white);
+      cursor: pointer;
+
+      @include respond-to(tablet) {
+        background: rgba(var(--dark), 0.5);
+        padding: 0.75rem;
+        border-radius: 8px;
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--light);
+        border-radius: 4px;
+        appearance: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:checked {
+          background-color: var(--light);
+          border-color: #027c7c;
+        }
+
+        @include respond-to(mobile) {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+}

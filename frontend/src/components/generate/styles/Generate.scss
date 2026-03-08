@@ -1,0 +1,679 @@
+// Variables and Design Tokens
+:root {
+  // Color Palette
+  --generate-bg-primary: #002b2b;
+  --generate-bg-secondary: #a9d9d0;
+  --generate-text-primary: #ffffff;
+  --generate-text-secondary: #002b2b;
+  --generate-accent: #027373;
+  --generate-border-radius: 30px;
+}
+
+// Mixins for Reusable Styles
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin responsive-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+// Generate Component Styles
+.generate {
+  background-color: var(--generate-bg-primary);
+  padding: 10rem 0 5rem;
+
+  // Responsive Padding
+  @media (max-width: 1024px) {
+    padding: 8rem 0 4rem;
+  }
+
+  @media (max-width: 768px) {
+    padding: 5rem 0 3rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 3rem 0 2rem;
+  }
+
+  // Container Styles
+  &__container {
+    // Main Heading
+    h2 {
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 800;
+      text-align: center;
+      color: var(--generate-text-primary);
+      margin-bottom: 2rem;
+
+      // Responsive Typography
+      @media (max-width: 1024px) {
+        font-size: 32px;
+      }
+
+      @media (max-width: 768px) {
+        font-size: 28px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 24px;
+      }
+
+      // Accent Styling for PassGeni
+      .passgeni {
+        color: var(--generate-bg-secondary);
+      }
+    }
+  }
+
+  // Slider Field Styles
+  .line {
+    @include flex-center;
+    margin: 2rem 0;
+
+    .slider-field-container {
+      @include flex-center;
+      gap: 1rem;
+      margin-left: 2rem;
+
+      @media (max-width: 480px) {
+        flex-direction: row;
+        gap: 0.5rem;
+      }
+
+      // Slider Input
+      .slider-field {
+        appearance: none;
+        width: 250px;
+        height: 10px;
+        background-color: var(--generate-bg-secondary);
+        border-radius: 5px;
+        outline: none;
+        @include responsive-transition;
+
+        @media (max-width: 480px) {
+          width: 200px;
+        }
+
+        // Slider Thumb
+        &::-webkit-slider-thumb {
+          appearance: none;
+          width: 1.5rem;
+          height: 1.5rem;
+          background: var(--dark);
+          border: 2px solid var(--light);
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+      }
+
+      // Slider Value Display
+      .slider-value {
+        background-color: var(--generate-bg-secondary);
+        color: var(--generate-text-secondary);
+        padding: 0.3rem 0.6rem;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  // Input Section Styles
+  .generate-input {
+    @include flex-center;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    width: 70%;
+    margin-bottom: 2rem;
+    // Remove the fixed margin-left and use auto margins for centering
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      width: 100%;
+      padding: 0 2rem; // Add horizontal padding for better spacing
+      align-items: center; // Ensure items are centered
+
+      // Text Inputs
+      input[type="text"] {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto; // Center the inputs
+      }
+    }
+
+    // Text Inputs
+    input[type="text"] {
+      width: 30%;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--generate-bg-secondary);
+      border-radius: var(--generate-border-radius);
+      background-color: var(--generate-bg-secondary);
+      color: var(--generate-text-secondary);
+      @include responsive-transition;
+
+      @media (max-width: 768px) {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--generate-accent);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  // Checkbox and Option Styles
+  .add-input {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0 2rem;
+
+    @media (max-width: 480px) {
+      flex-direction: column;
+    }
+
+    &__flex {
+      display: flex;
+      gap: 0.5rem;
+
+      // Checkbox Styling
+      input[type="checkbox"] {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--generate-bg-secondary);
+        border-radius: 4px;
+        cursor: pointer;
+        @include responsive-transition;
+
+        &:checked {
+          background-color: var(--generate-bg-secondary);
+          border-color: var(--generate-accent);
+        }
+      }
+
+      // Label Styling
+      label {
+        color: var(--generate-text-primary);
+        font-weight: 500;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .strength-button {
+    @include flex-center;
+    color: var(--brightGreen);
+    background-color: #b8cbca;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: 1px solid var(--green);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    margin: 0 10px;
+    cursor: pointer;
+
+    @media (max-width: 1024px) {
+      font-size: 12px;
+      padding: 6px 12px;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    &:active {
+      transform: scale(1.1);
+    }
+
+    // Strength classes
+    .weak,
+    .medium,
+    .strong,
+    .very-strong,
+    .unbreakable {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+    }
+
+    &.weak {
+      color: #ff4444;
+      border-color: #ff4444;
+    }
+
+    &.medium {
+      color: #ffbb33;
+      border-color: #ffbb33;
+    }
+
+    &.strong {
+      color: #00c851;
+      border-color: #00c851;
+    }
+
+    &.very-strong {
+      color: #007e33;
+      border-color: #007e33;
+    }
+
+    &.unbreakable {
+      color: var(--generate-accent);
+      border-color: var(--generate-accent);
+    }
+  }
+}
+
+.loader {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--generate-bg-primary);
+  border-radius: 50%;
+  border-top-color: var(--generate-bg-secondary);
+  animation: spin 1s ease-in-out infinite;
+  margin-left: 10px;
+}
+
+.loader-spinner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  border-bottom-color: transparent;
+  animation: loaderSpin 1s linear infinite;
+  /* Different spin animation for inner spinner */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rate-limit-info {
+  text-align: center;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 8px;
+
+  .rate-limit-warning {
+    color: #ff6b6b;
+    font-weight: 500;
+  }
+
+  .generations-remaining {
+    color: var(--light);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+}
+
+// Add these styles to your existing SCSS file
+.rate-limit-toast {
+  background-color: var(--dark) !important;
+  color: var(--light) !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  .Toastify__progress-bar {
+    background: linear-gradient(
+      to right,
+      var(--light),
+      var(--accent)
+    ) !important;
+  }
+}
+
+.rate-limit-reset-toast {
+  background-color: var(--dark) !important;
+  color: #4ade80 !important; // Success green color
+  font-size: 14px !important;
+  border-radius: 8px !important;
+
+  .Toastify__progress-bar {
+    background: linear-gradient(to right, #4ade80, #22c55e) !important;
+    height: 4px !important;
+  }
+}
+
+.rate-limit-indicator {
+  text-align: center;
+  margin-top: 8px;
+
+  small {
+    color: var(--light);
+    opacity: 0.8;
+    font-size: 0.875rem;
+  }
+}
+// Variables for consistent theming
+:root {
+  // Color Palette
+  --form-bg-primary: #002b2b;
+  --form-bg-secondary: #a9d9d0;
+  --form-text-primary: #ffffff;
+  --form-text-secondary: #002b2b;
+  --form-accent: #027373;
+  --form-border-radius: 12px;
+}
+
+// Mixins for reusable styles
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin transition-smooth {
+  transition: all 0.3s ease-in-out;
+}
+
+// Password Form Styles
+.generate-field {
+  @include flex-center;
+  flex-direction: column;
+  width: 100%;
+
+  // Form Input Container
+  &__input {
+    @include flex-center;
+    background-color: #89a6a4;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 60px; // Fixed height to match
+    width: 60%; // Consistent width
+    padding: 0 1rem; // Consistent padding
+
+    // Responsive Adjustments
+    @media (max-width: 768px) {
+      width: 90%;
+      flex-direction: column;
+      height: auto;
+      min-height: 60px;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 480px) {
+      width: 95%;
+    }
+
+    // Password Text Styling
+    .password-text {
+      flex-grow: 1;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--form-text-secondary);
+      text-align: center;
+      padding: 0;
+      word-break: break-word;
+      max-width: 100%;
+      margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: 20px;
+        width: 100%;
+        margin-bottom: 1rem;
+        padding: 1rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 16px;
+        padding: 0.75rem;
+      }
+    }
+
+    // Action Buttons Container
+    .password-actions {
+      @include flex-center;
+      gap: 0.6rem;
+      padding: 0 5px;
+      flex-shrink: 0;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .strength-button {
+        @include flex-center;
+        color: var(--form-accent);
+        background-color: #b8cbca;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 8px 15px;
+        border-radius: 5px;
+        border: 1px solid var(--green);
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease;
+        margin: 0 10px;
+
+        @media (max-width: 768px) {
+          width: 100%;
+          margin: 0.5rem 0;
+          padding: 8px;
+          font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+          width: 100%;
+          margin: 0.5rem 0;
+          padding: 8px;
+          font-size: 14px;
+        }
+
+        &:active {
+          transform: scale(1.1);
+        }
+
+        // Remove all the individual strength class backgrounds and make them inherit
+        .weak,
+        .medium,
+        .strong,
+        .very-strong,
+        .unbreakable {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          span {
+            display: flex;
+          }
+        }
+      }
+
+      .input__btns {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+
+        .generate-btn-styling,
+        .copy-btn-styling {
+          background-color: transparent;
+          border: none;
+          cursor: pointer;
+
+          .generate-img,
+          .copy-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 100%;
+            border: none;
+
+            @media (max-width: 768px) {
+              width: 40px;
+              height: 40px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animation Keyframes
+@keyframes bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+// Loading spinner styles
+.loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  margin: 1rem 0;
+
+  &__spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(var(--green), 0.2);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  }
+}
+
+// Add these media queries for responsive sizing
+@media (max-width: 768px) {
+  .loader {
+    height: 32px;
+
+    &__spinner {
+      width: 20px;
+      height: 20px;
+      border-width: 2px;
+    }
+  }
+}
+
+.loader {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--generate-bg-primary);
+  border-radius: 50%;
+  border-top-color: var(--generate-bg-secondary);
+  animation: spin 1s ease-in-out infinite;
+  margin-left: 10px;
+}
+
+.loader-spinner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  border-bottom-color: transparent;
+  animation: loaderSpin 1s linear infinite;
+  /* Different spin animation for inner spinner */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Custom SweetAlert Styles
+.swal-custom-popup {
+  background-color: var(--generate-bg-primary) !important;
+  border: 2px solid var(--generate-bg-secondary) !important;
+  border-radius: var(--generate-border-radius) !important;
+}
+
+.swal-custom-button {
+  background-color: var(--generate-bg-secondary) !important;
+  color: var(--generate-text-secondary) !important;
+  border-radius: 8px !important;
+  padding: 0.8rem 1.5rem !important;
+  font-weight: 600 !important;
+
+  &:hover {
+    background-color: var(--generate-accent) !important;
+    transform: translateY(-2px);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(169, 217, 208, 0.5) !important;
+  }
+}
+
+// Make sure SweetAlert text is visible
+.swal2-title,
+.swal2-html-container {
+  color: var(--generate-text-primary) !important;
+}
+
+// Style the icon
+.swal2-icon {
+  border-color: var(--generate-bg-secondary) !important;
+  color: var(--generate-bg-secondary) !important;
+}

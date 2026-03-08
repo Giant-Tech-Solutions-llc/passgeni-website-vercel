@@ -1,0 +1,67 @@
+@use "variables" as *;
+
+// Toast Container
+.Toastify__toast-container {
+  font-family: var(--font-family);
+  width: auto !important;
+  min-width: 300px;
+  max-width: 350px;
+}
+
+// Base toast style
+.custom-toast {
+  background-color: var(--dark) !important;
+  color: #a9d9d0 !important;
+  border: 2px solid #a9d9d0 !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  .Toastify__toast-icon {
+    width: 20px;
+    height: 20px;
+    color: #a9d9d0 !important;
+  }
+
+  .Toastify__progress-bar {
+    background: #a9d9d0 !important;
+    height: 3px !important;
+  }
+
+  .Toastify__close-button {
+    display: none !important;
+  }
+}
+
+// Success toast
+.success-toast {
+  @extend .custom-toast;
+  border-color: #a9d9d0 !important;
+
+  .Toastify__progress-bar {
+    background: #a9d9d0 !important;
+  }
+}
+
+// Error toast
+.error-toast {
+  @extend .custom-toast;
+  border-color: #a9d9d0 !important;
+
+  .Toastify__progress-bar {
+    background: #a9d9d0 !important;
+  }
+}
+
+// Warning toast
+.warning-toast {
+  @extend .custom-toast;
+  border-color: #a9d9d0 !important;
+
+  .Toastify__progress-bar {
+    background: #a9d9d0 !important;
+  }
+}

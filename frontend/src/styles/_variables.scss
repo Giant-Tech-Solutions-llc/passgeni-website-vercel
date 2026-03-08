@@ -1,0 +1,16 @@
+// Define your variables
+$dark: #002b2b;
+$light: #a9d8cf;
+$accent: #027373;
+$white: #ffffff;
+$success: #4ade80;
+$success-dark: #22c55e;
+
+:root {
+  --dark: #{$dark};
+  --light: #{$light};
+  --accent: #{$accent};
+  --white: #{$white};
+  --success: #{$success};
+  --success-dark: #{$success-dark};
+}

@@ -1,0 +1,82 @@
+@use "../../styles/variables";
+
+.content {
+  background-color: var(--light);
+  padding: 5rem 0rem;
+
+  .max__width {
+    .width {
+      max-width: 1150px;
+      margin: auto;
+      color: var(--dark);
+
+      .center-div {
+        max-width: 800px;
+
+        flex-direction: column;
+        margin: auto;
+      }
+
+      h2 {
+        font-size: 40px;
+        line-height: 1.2em;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-align: center;
+
+        @media (max-width: 1024px) {
+          font-size: 32px;
+
+          @media (max-width: 766px) {
+            font-size: 28px;
+
+            @media (max-width: 450px) {
+              font-size: 24px;
+            }
+          }
+        }
+      }
+
+      p {
+        font-size: 20px;
+        text-align: center;
+        margin-bottom: 2rem;
+
+        @media (max-width: 766px) {
+          font-size: 18px;
+
+          @media (max-width: 450px) {
+            font-size: 16px;
+          }
+        }
+      }
+
+      .custom_para {
+        font-size: 20px;
+        text-align: start;
+        margin-bottom: 2rem;
+
+        @media (max-width: 766px) {
+          font-size: 18px;
+
+          @media (max-width: 450px) {
+            font-size: 16px;
+          }
+        }
+      }
+
+      span {
+        font-size: 22px;
+        font-weight: 800;
+
+        @media (max-width: 766px) {
+          font-size: 20px;
+
+          @media (max-width: 450px) {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}

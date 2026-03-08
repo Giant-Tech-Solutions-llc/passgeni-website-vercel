@@ -1,0 +1,147 @@
+:root {
+  --black: #17191b;
+  --white: #ffffff;
+  --light: #a9d9d0;
+  --dark: #002b2b;
+  --green: #027373;
+  --brightGreen: #038c7f;
+  --red: red;
+}
+
+.faq {
+  padding-top: 10rem;
+  padding-bottom: 5rem;
+  background-color: var(--light) !important;
+
+  @media (max-width: 450px) {
+    padding-top: 6rem;
+  }
+
+  h2 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--dark);
+    text-align: center;
+
+    @media (max-width: 1024px) {
+      font-size: 32px;
+
+      @media (max-width: 766px) {
+        font-size: 28px;
+
+        @media (max-width: 450px) {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+
+  .sub {
+    font-size: 24px;
+    color: var(--dark);
+    margin-bottom: 3rem;
+    text-align: center;
+
+    @media (max-width: 766px) {
+      font-size: 20px;
+
+      @media (max-width: 450px) {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .faq-card {
+    max-width: 1010px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: var(--light);
+
+    .card {
+      padding: 20px;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      border: 0px solid #000;
+      background-color: var(--green);
+      box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+
+      .flex {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+
+        p {
+          font-size: 20px;
+          font-weight: 600;
+          color: var(--white);
+
+          @media (max-width: 766px) {
+            font-size: 18px;
+
+            @media (max-width: 450px) {
+              font-size: 16px;
+            }
+          }
+        }
+
+        img {
+          width: 40px;
+          height: 40px;
+          cursor: pointer;
+
+          @media (max-width: 766px) {
+            width: 30px;
+            height: 30px;
+
+            @media (max-width: 450px) {
+              width: 20px;
+              height: 20px;
+            }
+          }
+        }
+
+        .rotate {
+          transform: rotate(45deg);
+          transition: 1s linear ease;
+        }
+      }
+
+      .detail {
+        margin-top: 2rem;
+        transition: 1s ease-in-out;
+
+        p {
+          font-size: 20px;
+          color: #fff;
+
+          @media (max-width: 1024px) {
+            font-size: 18px;
+
+            @media (max-width: 766px) {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+
+      .h-full {
+        height: 100%;
+      }
+
+      .h-null {
+        height: 0%;
+      }
+    }
+  }
+}
+
+.weight {
+  font-weight: bold;
+  color: var(--white);
+}

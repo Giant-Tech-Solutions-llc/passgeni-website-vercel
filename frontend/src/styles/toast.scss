@@ -1,0 +1,47 @@
+.Toastify__toast {
+  border-radius: 8px !important;
+  font-family: var(--font-family) !important;
+}
+
+.Toastify__toast-container {
+  z-index: 9999;
+}
+
+.custom-toast {
+  &.success-toast {
+    .Toastify__progress-bar {
+      background: var(--light);
+    }
+  }
+
+  &.error-toast {
+    .Toastify__progress-bar {
+      background: #ff6b6b;
+    }
+  }
+
+  &.warning-toast {
+    .Toastify__progress-bar {
+      background: #ffd93d;
+    }
+  }
+
+  .Toastify__close-button {
+    color: var(--light);
+    opacity: 0.7;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// Override default toast styles
+.Toastify__toast-theme--dark {
+  background: var(--dark) !important;
+  color: var(--light) !important;
+}
+
+.Toastify__progress-bar-theme--dark {
+  background: var(--light) !important;
+}

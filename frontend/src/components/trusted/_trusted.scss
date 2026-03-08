@@ -1,0 +1,53 @@
+@use "../../styles/variables";
+
+.trust {
+  .max__width {
+    width: 100%;
+    overflow: hidden;
+    background-color: #fff;
+    padding: 2rem 0;
+    display: flex;
+    @media (max-width: 320px) {
+      padding: 1.5rem 0;
+    }
+  }
+
+  .marquee {
+    display: flex;
+    animation: scroll 40s linear infinite;
+  }
+
+  .companies {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .img {
+    opacity: 1;
+    margin-left: 50px;
+    margin-right: 50px;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+
+    @media (max-width: 768px) {
+      width: 40px;
+      height: 40px;
+      margin: 0 20px;
+    }
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}

@@ -1,0 +1,146 @@
+// Variables for brand colors
+$black: #17191b;
+$white: #ffffff;
+$light: #a9d9d0;
+$dark: #002b2b;
+$green: #027373;
+$brightGreen: #038c7f;
+$red: red;
+
+.blog-list {
+  min-height: 100vh;
+  background-color: var(--light);
+  padding: 6rem 2rem;
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .under-construction {
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    .construction-content {
+      max-width: 800px;
+      margin: 0 auto;
+
+      .construction-icon {
+        font-size: 5rem;
+        color: var(--dark);
+        margin-bottom: 2rem;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      h2 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+        background: linear-gradient(45deg, var(--dark), var(--brightGreen));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        @media (max-width: 768px) {
+          font-size: 2.5rem;
+        }
+      }
+
+      p {
+        font-size: 1.2rem;
+        color: var(--dark);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+        opacity: 0.8;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 2rem;
+
+        @media (max-width: 480px) {
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+        }
+      }
+
+      .back-home,
+      .notify-me {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        min-width: 200px;
+
+        &:hover {
+          transform: translateY(-2px);
+        }
+      }
+
+      .back-home {
+        background: var(--dark);
+        color: var(--light);
+        border: none;
+
+        &:hover {
+          background: #c3e3de;
+          color: var(--dark);
+          border: 2px solid #002b2b;
+          box-shadow: 0 5px 15px rgba(3, 140, 127, 0.3);
+        }
+      }
+
+      .notify-me {
+        background: transparent;
+        color: var(--dark);
+        border: 2px solid var(--dark);
+
+        &:hover {
+          background: var(--dark);
+          color: var(--light);
+        }
+      }
+    }
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .blog-list {
+    padding: 4rem 1rem;
+
+    .under-construction {
+      padding: 2rem 1rem;
+
+      .construction-content {
+        p {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+}

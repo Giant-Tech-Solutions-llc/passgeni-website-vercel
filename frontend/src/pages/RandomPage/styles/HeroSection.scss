@@ -1,0 +1,218 @@
+.home {
+    background-color: var(--light);
+    width: 100%;
+    height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    @media (max-width: 1024px) {
+      height: auto;
+      padding-top: 4rem;
+      padding-bottom: 2rem;
+      flex-direction: column;
+    }
+  
+    &__container {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      width: 100%;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+  
+      @media (max-width: 1024px) {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+      }
+  
+      .home-detail {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+  
+        .welcome {
+          font-size: 20px;
+          font-weight: 700;
+          color: var(--green);
+  
+          @media (max-width: 1024px) {
+            font-size: 18px;
+          }
+  
+          @media (max-width: 766px) {
+            font-size: 16px;
+          }
+        }
+  
+        h2 {
+          font-size: 40px;
+          font-weight: 800;
+          color: var(--dark);
+  
+          @media (max-width: 1024px) {
+            font-size: 32px;
+          }
+  
+          @media (max-width: 766px) {
+            font-size: 28px;
+          }
+  
+          @media (max-width: 450px) {
+            font-size: 24px;
+          }
+        }
+  
+        .btn-generate {
+          height: 52px;
+          max-width: 160px;
+          font-size: 18px;
+          border-radius: 30px;
+          color: white;
+          font-weight: 600;
+          border: 1px solid rgba(0, 0, 0, 0.32);
+          cursor: pointer;
+          text-align: center;
+          line-height: 52px;
+          transition: 0.2s all linear;
+          padding: 15px 30px;
+          margin-right: 10px;
+  
+          @media (max-width: 766px) {
+            margin: 10px auto;
+          }
+  
+          /* Dark button style */
+          &.btn-dark {
+            background: transparent;
+            color: #002b2b;
+  
+            &:hover {
+              background-color: #002b2b;
+              color: #fff;
+            }
+          }
+  
+          /* Light button style */
+          &.btn-light {
+            background-color: #f0f0f0;
+            color: #002b2b;
+  
+            &:hover {
+              background-color: #002b2b;
+              color: white;
+            }
+          }
+        }
+      }
+  
+      .home-img {
+        height: 280px;
+        width: 680px;
+  
+        @media (max-width: 1024px) {
+          height: 200px;
+          width: 300px;
+        }
+  
+        @media (max-width: 766px) {
+          height: auto;
+          width: 100%;
+        }
+  
+        @media (max-width: 576px) {
+          display: none;
+        }
+  
+        img {
+          object-fit: contain;
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  
+    .power {
+      position: absolute;
+      bottom: -40px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+  
+      @media (max-width: 1024px) {
+        bottom: -35px;
+      }
+  
+      @media (max-width: 766px) {
+        bottom: -30px;
+      }
+  
+      @media (max-width: 450px) {
+        bottom: -25px;
+      }
+  
+      &__flex {
+        width: 300px;
+        height: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        background-color: var(--light);
+        color: var(--green);
+        box-shadow: 10px 10px 80px 0px rgba(0, 0, 0, 0.66);
+  
+        @media (max-width: 1024px) {
+          width: 250px;
+          height: 70px;
+          border-radius: 16px;
+        }
+  
+        @media (max-width: 766px) {
+          width: 200px;
+          height: 60px;
+          border-radius: 12px;
+        }
+  
+        @media (max-width: 450px) {
+          height: 50px;
+          border-radius: 8px;
+        }
+  
+        .flex {
+          font-size: 18px;
+          font-weight: 700;
+  
+          @media (max-width: 1024px) {
+            font-size: 16px;
+          }
+  
+          @media (max-width: 766px) {
+            font-size: 14px;
+          }
+        }
+  
+        img {
+          height: 24px;
+          width: 118px;
+          object-fit: contain;
+  
+          @media (max-width: 1024px) {
+            height: 20px;
+            width: 109px;
+          }
+  
+          @media (max-width: 766px) {
+            height: 18px;
+            width: 90px;
+          }
+        }
+      }
+    }
+  }
+  

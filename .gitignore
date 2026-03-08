@@ -1,0 +1,91 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+bower_components/
+
+
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database files
+*.sqlite
+*.sqlite3
+db.json
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.swp
+*.swo
+*.pid
+
+# Parcel cache (if using Parcel bundler)
+.cache/
+
+# React Native specific
+.expo/
+web-build/
+
+# Build artifacts
+*.out
+*.exe
+*.app
+
+# Heroku
+/.heroku/
+
+# npm package locks
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Lint cache
+eslintcache
+.prettierignore
+.prettiercache
+
+# Miscellaneous
+*.tgz
+*.bak
+*.backup
+*.log
+*.pem
+*.crt
+*.key
+
+# Production build
+/public/
+
+# MongoDB local data
+/data/db/
+.mongorc.js
+
+# Server uploads (if any)
+uploads/

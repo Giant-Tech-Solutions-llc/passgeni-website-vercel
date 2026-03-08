@@ -1,0 +1,122 @@
+:root {
+  --toast-success: #027373;
+  --toast-error: #ff3b3b;
+  --toast-info: #038c7f;
+  --toast-warning: #f4a261;
+  --toast-text: #ffffff;
+  --toast-bg: #17191b;
+}
+
+/* Container positioning */
+.Toastify__toast-container {
+  position: fixed !important;
+  top: 1rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 320px !important;
+  min-width: 300px !important;
+  max-width: 350px !important;
+  padding: 0 !important;
+}
+
+/* Base toast styles */
+.custom-toast {
+  margin: 0 !important;
+  padding: 16px 24px !important;
+  border-radius: 8px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  color: var(--toast-text) !important;
+  background: var(--toast-bg) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Toast variations */
+.success-toast {
+  border: 1px solid var(--toast-success) !important;
+}
+
+.error-toast {
+  border: 1px solid var(--toast-error) !important;
+}
+
+.info-toast {
+  border: 1px solid var(--toast-info) !important;
+}
+
+.warning-toast {
+  border: 1px solid var(--toast-warning) !important;
+}
+
+.rate-reset-toast {
+  border: 1px solid var(--toast-success) !important;
+}
+
+/* Progress bar styles */
+.Toastify__progress-bar {
+  height: 3px !important;
+  bottom: 0 !important;
+}
+
+.success-toast .Toastify__progress-bar {
+  background: var(--toast-success) !important;
+}
+
+.error-toast .Toastify__progress-bar {
+  background: var(--toast-error) !important;
+}
+
+.info-toast .Toastify__progress-bar {
+  background: var(--toast-info) !important;
+}
+
+.warning-toast .Toastify__progress-bar {
+  background: var(--toast-warning) !important;
+}
+
+.rate-reset-toast .Toastify__progress-bar {
+  background: var(--toast-success) !important;
+}
+
+/* Hide close button */
+.Toastify__close-button {
+  display: none !important;
+}
+
+/* Toast body */
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Animation */
+.Toastify__toast {
+  animation: toastIn 0.3s ease-out forwards !important;
+}
+
+.Toastify__toast--exit {
+  animation: toastOut 0.3s ease-in forwards !important;
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}

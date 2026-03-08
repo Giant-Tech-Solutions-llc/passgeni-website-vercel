@@ -1,0 +1,120 @@
+// Modern SweetAlert Styling
+.modern-swal {
+  border-radius: 12px !important;
+  background: var(--dark) !important;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3) !important;
+  padding: 20px !important;
+}
+
+.modern-swal-title {
+  font-size: 22px !important;
+  font-weight: bold !important;
+  color: var(--light) !important;
+}
+
+.modern-swal-button {
+  background-color: var(--brightGreen) !important;
+  color: var(--white) !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-size: 16px !important;
+  transition: all 0.3s ease-in-out;
+}
+
+.modern-swal-button:hover {
+  background-color: var(--light) !important;
+}
+
+.rate-limit-popup {
+  background: var(--dark) !important;
+  color: var(--light) !important;
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
+
+  .rate-limit-title {
+    color: var(--light) !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .rate-limit-modal {
+    text-align: center;
+
+    p {
+      color: var(--light);
+      margin: 0.5rem 0;
+      font-size: 1rem;
+
+      &:last-child {
+        margin-top: 1rem;
+        font-weight: bold;
+      }
+    }
+
+    #countdown-timer {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: inline-block;
+      min-width: 80px;
+    }
+  }
+}
+
+// Animation for the timer
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+#countdown-timer {
+  animation: pulse 2s infinite;
+}
+
+// Add these styles for the countdown toast
+.rate-limit-countdown-toast {
+  background-color: var(--dark) !important;
+  color: var(--light) !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  min-width: 200px !important;
+  text-align: center !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid var(--accent) !important;
+
+  // Add a subtle pulse animation
+  animation: subtle-pulse 2s infinite;
+}
+
+@keyframes subtle-pulse {
+  0% {
+    border-color: var(--accent);
+  }
+  50% {
+    border-color: var(--light);
+  }
+  100% {
+    border-color: var(--accent);
+  }
+}
+
+// Existing success toast styling
+.rate-limit-reset-toast {
+  background-color: var(--dark) !important;
+  color: #4ade80 !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+
+  .Toastify__progress-bar {
+    background: linear-gradient(to right, #4ade80, #22c55e) !important;
+    height: 4px !important;
+  }
+}
